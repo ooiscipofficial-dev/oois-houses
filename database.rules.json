@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "houses": {
+      "$house": {
+        ".read": true,
+        ".write": "auth != null && ($house === 'leo' || $house === 'taurus' || $house === 'aquarius' || $house === 'aries')"
+      }
+    }
+  }
+}

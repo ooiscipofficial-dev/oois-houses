@@ -1,0 +1,40 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "database.rules.json",
+      ".firebaserc.example",
+      "FIREBASE_SETUP.md",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "rewrites": [
+      {
+        "source": "/leo",
+        "destination": "/leo.html"
+      },
+      {
+        "source": "/taurus",
+        "destination": "/taurus.html"
+      },
+      {
+        "source": "/aquarius",
+        "destination": "/aquarius.html"
+      },
+      {
+        "source": "/aries",
+        "destination": "/aries.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/admin.html"
+      }
+    ]
+  },
+  "database": {
+    "rules": "database.rules.json"
+  }
+}

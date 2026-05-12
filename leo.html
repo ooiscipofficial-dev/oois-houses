@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leo House | Lead with Courage</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="house" data-house="leo">
+    <nav class="navbar">
+        <a class="logo" href="leo.html"><span class="gold-text" data-house-name>LEO</span> HOUSE</a>
+        <ul class="nav-links">
+            <li><a href="#" class="active" data-target="home">Home</a></li>
+            <li><a href="#" data-target="leaderboard">Leaderboard</a></li>
+            <li><a href="#" data-target="members">Members</a></li>
+            <li><a href="#" data-target="news">News</a></li>
+            <li><a href="index.html">All Houses</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="crest-mark" data-house-crest>L</div>
+            <p class="eyebrow" data-house-label>LEO House</p>
+            <h1 class="bounce-in" data-house-title>Lead with courage. Rise with honor.</h1>
+            <p class="quote fade-in" data-house-motto>Lead with courage. Rise with honor.</p>
+            <div class="hero-stats" id="heroStats"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="home" class="section active fade-in-up">
+            <div class="section-heading">
+                <p class="eyebrow">Leadership</p>
+                <h2 class="section-title">Teachers In Charge</h2>
+            </div>
+            <div id="teachersGrid" class="grid-2"></div>
+
+            <div class="section-heading mt-4">
+                <p class="eyebrow">Student Leaders</p>
+                <h2 class="section-title">House Council</h2>
+            </div>
+            <div id="councilGrid" class="grid-4"></div>
+        </section>
+
+        <section id="leaderboard" class="section fade-in-up">
+            <div class="section-heading">
+                <p class="eyebrow">Performance</p>
+                <h2 class="section-title">Student Leaderboard</h2>
+                <p class="section-subtitle">1st Place = 4 pts, 2nd Place = 3 pts, 3rd Place = 2 pts, Participation = 1 pt.</p>
+            </div>
+            <div class="leaderboard-container glass-card">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Student</th>
+                            <th>Total Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody"></tbody>
+                </table>
+            </div>
+
+            <h3 class="minor-heading mt-4">Recent Achievements</h3>
+            <div id="achievementsList" class="achievements-list"></div>
+        </section>
+
+        <section id="members" class="section fade-in-up">
+            <div class="section-heading">
+                <p class="eyebrow">Roster</p>
+                <h2 class="section-title">House Members</h2>
+                <p class="section-subtitle">
+                    <span class="badge badge-gold">House Council</span>
+                    <span class="badge badge-white">Council</span>
+                    <span class="badge badge-orange">Class Rep</span>
+                    <span class="badge">Member</span>
+                </p>
+            </div>
+            <div id="membersContainer" class="members-container"></div>
+        </section>
+
+        <section id="news" class="section fade-in-up">
+            <div class="section-heading">
+                <p class="eyebrow">Updates</p>
+                <h2 class="section-title">News & Upcoming Events</h2>
+            </div>
+            <div id="newsGrid" class="grid-3"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <span data-house-footer>Leo House</span>. <span data-house-footer-motto>Lead with courage. Rise with honor.</span></p>
+        <p><small>Update this house from the <a id="adminLink" href="admin.html?house=leo">Admin Dashboard</a>.</small></p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="data.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

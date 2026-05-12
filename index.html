@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Houses | House Hub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="portal">
+    <nav class="navbar">
+        <a class="logo" href="index.html">
+            <span class="gold-text">HOUSE</span> HUB
+        </a>
+        <ul class="nav-links nav-links-compact">
+            <li><a href="leo.html">Leo</a></li>
+            <li><a href="taurus.html">Taurus</a></li>
+            <li><a href="aquarius.html">Aquarius</a></li>
+            <li><a href="aries.html">Aries</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <header class="portal-hero">
+        <div class="portal-hero-bg"></div>
+        <div class="portal-copy">
+            <p class="eyebrow">Interhouse Command Center</p>
+            <h1>Four houses.<br>One standard.<br>Of excellence.</h1>
+            <p>Live leaderboards, council profiles, member lists, and house news for Leo, Taurus, Aquarius, and Aries.</p>
+        </div>
+        <div class="portal-scoreboard" id="portalScoreboard" aria-live="polite"></div>
+    </header>
+
+    <main class="container portal-main">
+        <section class="section active">
+            <div class="section-heading">
+                <p class="eyebrow">Choose a House</p>
+                <h2 class="section-title">House Websites</h2>
+                <p class="section-subtitle">Each house has its own website, theme, content stream, and Firebase data source.</p>
+            </div>
+            <div id="houseCards" class="house-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 School Houses. Built for courage, service, and healthy competition.</p>
+        <p><small>Content is managed from the <a href="admin.html">Admin Dashboard</a>.</small></p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="data.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

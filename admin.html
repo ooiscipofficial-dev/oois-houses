@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin">
+    <div id="login-screen" class="login-screen">
+        <form id="loginForm" class="login-box glass-card">
+            <div class="crest-mark small" id="loginCrest">T</div>
+            <p class="eyebrow">Secure House Management</p>
+            <h1>Admin Dashboard</h1>
+            <p class="login-copy">Choose a house, then sign in with Firebase Auth. During setup, the password fallback in <strong>firebase-init.js</strong> also works.</p>
+
+            <div class="form-group">
+                <label for="loginHouse">House</label>
+                <select id="loginHouse"></select>
+            </div>
+            <div class="form-group">
+                <label for="adminEmail">Firebase Admin Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@example.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password" autocomplete="current-password" required>
+            </div>
+
+            <button id="loginBtn" class="btn" type="submit">Access Dashboard</button>
+            <p id="loginError" class="form-error" role="alert"></p>
+            <a href="index.html" class="quiet-link">Back to House Hub</a>
+        </form>
+    </div>
+
+    <div id="main-admin" class="admin-shell">
+        <nav class="navbar">
+            <a class="logo" id="adminHouseLogo" href="index.html"><span class="gold-text">HOUSE</span> ADMIN</a>
+            <ul class="nav-links nav-links-compact">
+                <li>
+                    <select id="houseSelector" class="nav-select" aria-label="Select house to manage"></select>
+                </li>
+                <li><a id="viewHouseLink" href="taurus.html">View Website</a></li>
+                <li><button id="logoutBtn" class="link-button">Sign Out</button></li>
+            </ul>
+        </nav>
+
+        <main class="admin-container">
+            <section class="admin-hero glass-card">
+                <div>
+                    <p class="eyebrow">Managing Now</p>
+                    <h1 id="adminHouseTitle">Taurus House</h1>
+                    <p id="adminHouseMotto" class="admin-motto">Dare to do the right.</p>
+                </div>
+                <div class="admin-status-grid">
+                    <div>
+                        <span class="stat-number" id="adminMembersCount">0</span>
+                        <span class="stat-label">Members</span>
+                    </div>
+                    <div>
+                        <span class="stat-number" id="adminPointsCount">0</span>
+                        <span class="stat-label">Points</span>
+                    </div>
+                    <div>
+                        <span class="sync-pill" id="syncStatus">Loading</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-target="admin-results">Log Results</button>
+                <button class="tab-btn" data-target="admin-news">Post News</button>
+                <button class="tab-btn" data-target="admin-members">Members</button>
+                <button class="tab-btn" data-target="admin-leadership">Leadership</button>
+                <button class="tab-btn" data-target="admin-firebase">Firebase</button>
+            </div>
+
+            <section id="admin-results" class="admin-section active">
+                <div class="admin-grid">
+                    <form id="leaderboardForm" class="glass-card">
+                        <h2>Log an Event Result</h2>
+                        <p class="form-intro">Points are calculated automatically from the position.</p>
+                        <div class="form-group">
+                            <label for="lbName">Student Name</label>
+                            <input type="text" id="lbName" list="studentNames" placeholder="Type to search..." required autocomplete="off">
+                            <datalist id="studentNames"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="lbEvent">Event Name</label>
+                            <input type="text" id="lbEvent" placeholder="e.g. 100m Sprint" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lbPosition">Position</label>
+                                <select id="lbPosition" required>
+                                    <option value="1st">1st Place</option>
+                                    <option value="2nd">2nd Place</option>
+                                    <option value="3rd">3rd Place</option>
+                                    <option value="Participation">Participation</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="lbDate">Date</label>
+                                <input type="date" id="lbDate">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">Log Result</button>
+                    </form>
+                    <div>
+                        <h2>Recent Results</h2>
+                        <div class="data-list" id="lbList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin-news" class="admin-section">
+                <div class="admin-grid">
+                    <form id="newsForm" class="glass-card">
+                        <h2>Post a News Update</h2>
+                        <div class="form-group">
+                            <label for="newsTitle">News Title</label>
+                            <input type="text" id="newsTitle" placeholder="e.g. Debate Finals Upcoming" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsDate">Date</label>
+                            <input type="date" id="newsDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsDesc">Description</label>
+                            <textarea id="newsDesc" placeholder="Enter news details..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="newsImage">Photo URL / File Path</label>
+                            <input type="text" id="newsImage" placeholder="images/profile_male.png">
+                        </div>
+                        <button type="submit" class="btn">Post News</button>
+                    </form>
+                    <div>
+                        <h2>Published News</h2>
+                        <div class="data-list" id="newsList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin-members" class="admin-section">
+                <div class="admin-grid">
+                    <form id="memberForm" class="glass-card">
+                        <h2>Add New Member</h2>
+                        <div class="form-group">
+                            <label for="memName">Student Name</label>
+                            <input type="text" id="memName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memClass">Grade / Class</label>
+                            <input type="text" id="memClass" placeholder="e.g. Grade 12" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="memRole">Role</label>
+                            <select id="memRole" required>
+                                <option value="member">Member</option>
+                                <option value="house_council">House Council</option>
+                                <option value="council">Council</option>
+                                <option value="class_rep">Class Rep</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Add Member</button>
+                    </form>
+                    <div>
+                        <h2>House Roster</h2>
+                        <div class="data-list" id="memberList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin-leadership" class="admin-section">
+                <div class="admin-grid">
+                    <div class="stack">
+                        <form id="teacherForm" class="glass-card">
+                            <h2>Add Teacher In Charge</h2>
+                            <div class="form-group">
+                                <label for="teacherName">Teacher Name</label>
+                                <input type="text" id="teacherName" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="teacherRole">Role</label>
+                                    <input type="text" id="teacherRole" placeholder="House Master" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="teacherClass">Class</label>
+                                    <input type="text" id="teacherClass" placeholder="10A">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="teacherPhone">Phone</label>
+                                <input type="text" id="teacherPhone" placeholder="+971 ...">
+                            </div>
+                            <button type="submit" class="btn">Add Teacher</button>
+                        </form>
+
+                        <form id="councilForm" class="glass-card">
+                            <h2>Add Council Member</h2>
+                            <div class="form-group">
+                                <label for="councilName">Student Name</label>
+                                <input type="text" id="councilName" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="councilPosition">Position</label>
+                                    <input type="text" id="councilPosition" placeholder="President" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="councilGrade">Grade</label>
+                                    <input type="number" id="councilGrade" min="1" max="13" placeholder="12">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="councilGender">Default Photo</label>
+                                <select id="councilGender">
+                                    <option value="M">Male placeholder</option>
+                                    <option value="F">Female placeholder</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn">Add Council Member</button>
+                        </form>
+                    </div>
+                    <div class="stack">
+                        <div>
+                            <h2>Teachers</h2>
+                            <div class="data-list" id="teachersProfileList"></div>
+                        </div>
+                        <div>
+                            <h2>House Council</h2>
+                            <div class="data-list" id="councilProfileList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin-firebase" class="admin-section">
+                <div class="export-box glass-card">
+                    <p class="eyebrow">Firebase Target</p>
+                    <h2 id="firebaseTargetTitle">Ready</h2>
+                    <div class="firebase-details" id="firebaseDetails"></div>
+                    <div class="notice-box">
+                        Public house websites read from their own house branch. Admin writes to the selected house only. To use four totally separate Firebase projects, replace each house config in <strong>firebase-init.js</strong>.
+                    </div>
+                    <div class="button-row">
+                        <button type="button" class="btn-secondary" id="downloadJsonBtn">Download Current House JSON</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="crop-modal" class="crop-modal" aria-hidden="true">
+        <div class="crop-container">
+            <img id="imageToCrop" alt="Crop preview">
+        </div>
+        <div class="crop-controls">
+            <button id="cancelCropBtn" class="btn-secondary" type="button">Cancel</button>
+            <button id="applyCropBtn" class="btn" type="button">Crop & Apply Photo</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="data.js"></script>
+    <script src="firebase-init.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

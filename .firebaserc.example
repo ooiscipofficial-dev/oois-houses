@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "your-shared-house-project-id",
+    "leo": "your-leo-project-id",
+    "taurus": "your-taurus-project-id",
+    "aquarius": "your-aquarius-project-id",
+    "aries": "your-aries-project-id"
+  }
+}
